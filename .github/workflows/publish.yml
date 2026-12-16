@@ -5,8 +5,13 @@ on:
     tags:
     - '*.*.*'
 
+permissions:
+  contents: read
+
 jobs:
   publish:
+    permissions:
+      contents: write # create the GitHub release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
