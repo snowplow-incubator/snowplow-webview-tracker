@@ -71,6 +71,15 @@ We require outside contributors to sign a Contributor license agreement (or CLA)
 You can find more information on the topic in [the dedicated wiki page](https://github.com/snowplow/snowplow/wiki/CLA).  
 The @snowplowcla bot will guide you through the process.
 
+## Releasing (maintainers)
+
+1. Update `version` in `package.json` and `package-lock.json`, add the changes to `CHANGELOG`, and merge to `main`.
+2. Push a tag on `main` that equals the version, for example `0.3.2`. The `Publish` workflow tests, builds and packs the package, then waits.
+3. Another maintainer checks that the tag points to a reviewed commit on `main`, then approves the `release` deployment in the workflow run.
+4. The workflow publishes the package to npm and creates the GitHub release with `sp.js`. Versions with a `-`, such as `0.4.0-rc.1`, get the `next` npm tag and are marked as a pre-release.
+
+Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token. npm only accepts releases from `publish.yml` and the `release` environment in this repository: renaming either one breaks publishing until the trusted publisher on npm is recreated.
+
 ## Getting in touch
 
 ### Community support requests
